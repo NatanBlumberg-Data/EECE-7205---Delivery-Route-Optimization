@@ -107,4 +107,15 @@ NN is Nearest-Neighbor and SA is Simulated Annealing. SA uses a random seed, so 
 
 ## Acknowledgments
 
-*Placeholder: external resources and AI tools used (to be added).*
+**AI Use:**
+
+Our team used AI tools and basic Googling as a supplementary resource. It was used to help understand the structure/basic workflow of the 3 algorithms (Nearest-Neighbor, 2-opt, Simulated Annealing) and to troubleshoot C++ errors as well as to help in the debugging processes. 
+
+All AI-generated suggestions were reviewed and tested/checked to make sure they were accurate and correct. All team members are responsible for understanding and being able to explain the code submitted.
+
+**External Resources Used:**
+
+Dataset: https://zenodo.org/records/15310106?preview_file=data.zip
+C++ Libraries: We used standard C++ libraries, including <iostream>, <vector>, <fstream>, <random>, <cmath>, and <chrono>.
+Wikipidia: https://en.wikipedia.org/wiki/2-opt 
+

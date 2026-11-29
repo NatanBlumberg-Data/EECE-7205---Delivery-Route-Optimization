@@ -42,7 +42,7 @@ The distance matrices come from *Delivering Data: A Real-World Dataset for Last-
 
 - A C++ compiler with C++17 support. We tested with g++ 13.3.
 - Python 3, only for `reference_check.py`. It uses no extra packages.
-- A terminal for the commands below: Linux, macOS, or WSL on Windows.
+- A terminal for the commands below: Linux, macOS, or WSL on Windows. For PowerShell on Windows, see [Running on Windows (PowerShell)](#running-on-windows-powershell).
 
 ## Build and run
 
@@ -105,6 +105,37 @@ NN is Nearest-Neighbor and SA is Simulated Annealing. SA uses a random seed, so 
 | 11 | A negative distance | `Error: row 1 has a value that is not a distance: -3` |
 | 12 | Location 3 is 1,000,000,000 from every location | `Error: Nearest-Neighbor could not reach every location` |
 
+## Running on Windows (PowerShell)
+
+The commands above are for bash. In PowerShell on Windows, use the commands below instead. They need g++ on your PATH, for example from MinGW-w64. We tested them with g++ 16.2 (MinGW-w64) and Python 3.14.
+
+Build and run from the repository root:
+
+```
+g++ -std=c++17 -Wall -Wextra -o route_optimizer.exe src/Source.cpp
+.\route_optimizer.exe
+```
+
+If the program prints `Error opening CSV file` and then `Error: Distance matrix is empty`, it is running from the wrong folder, usually `src/`. VS Code and Visual Studio run a program from the folder that holds it by default. Either run it from a terminal in the repository root as above, or set the working directory to the repository root: `cwd` in VS Code's `launch.json`, or Debugging > Working Directory in the Visual Studio project properties.
+
+To run all twelve tests in order from the repository root:
+
+```
+foreach ($t in 1..12) {
+    $folder = (Get-ChildItem -Directory "initial-testing\test${t}_*").FullName
+    "===== $folder"
+    Push-Location $folder
+    ..\..\route_optimizer.exe
+    Pop-Location
+}
+```
+
+To check a matrix with the Python reference, use `python` instead of `python3`.
+
+```
+python initial-testing\reference_check.py initial-testing\test8_largest\data\distance_matrix_1.csv
+```
+
 ## Acknowledgments
 
 **AI Use:**
@@ -115,7 +146,9 @@ All AI-generated suggestions were reviewed and tested/checked to make sure they 
 
 **External Resources Used:**
 
-Dataset: https://zenodo.org/records/15310106?preview_file=data.zip
-C++ Libraries: We used standard C++ libraries, including <iostream>, <vector>, <fstream>, <random>, <cmath>, and <chrono>.
-Wikipidia: https://en.wikipedia.org/wiki/2-opt 
+- Dataset: https://zenodo.org/records/15310106?preview_file=data.zip
+
+- C++ Libraries: We used standard C++ libraries, including `<iostream>, <vector>, <fstream>, <random>, <cmath>`, and `<chrono>`.
+
+- Wikipidia: https://en.wikipedia.org/wiki/2-opt 
 
